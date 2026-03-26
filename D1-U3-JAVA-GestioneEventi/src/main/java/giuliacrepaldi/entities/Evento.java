@@ -1,21 +1,23 @@
 package giuliacrepaldi.entities;
 
+import giuliacrepaldi.enumeration.EventType;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.List;
+import java.util.UUID;
 
 @Entity
 @Table(name = "eventi")
 
-
-public class Evento {
+public abstract class Evento {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "evento_id")
-    private long id;
+    private UUID id;
 
-    @Column(name = "titolo_evento", nullable = false, length = 255)
-    private String titolo;
+    @Column(name = "nome_evento", nullable = false, length = 255)
+    private String nomeEvento;
     @Column(name = "data_evento", nullable = false)
     private LocalDate data;
     @Column(name = "descrizione_evento", length = 255)
@@ -26,25 +28,33 @@ public class Evento {
     @Column(name = "numero_max_partecipanti_evento", nullable = false)
     private int numeroMaxPartecipantiEvento;
 
+    @OneToMany
+    private List<Evento> eventi;
+
     //Costruttore
     public Evento() {
     }
 
-    public Evento(String titolo, LocalDate data, String descrizione, EventType tipoEvento, int numeroMaxPartecipantiEvento) {
-        this.titolo = titolo;
+    public Evento(String nomeEvento, LocalDate data, String descrizione, EventType tipoEvento, int numeroMaxPartecipantiEvento) {
+        this.nomeEvento = nomeEvento;
         this.data = data;
         this.descrizione = descrizione;
         this.tipoEvento = tipoEvento;
         this.numeroMaxPartecipantiEvento = numeroMaxPartecipantiEvento;
     }
 
-    //Getter
-    public String getTitolo() {
-        return titolo;
+    public Evento(String nomeEvento, LocalDate data) {
+        this.nomeEvento = nomeEvento;
+        this.data = data;
     }
 
-    public void setTitolo(String titolo) {
-        this.titolo = titolo;
+    //Getter
+    public String getNomeEvento() {
+        return nomeEvento;
+    }
+
+    public void setNomeEvento(String nomeEvento) {
+        this.nomeEvento = nomeEvento;
     }
 
     public LocalDate getData() {

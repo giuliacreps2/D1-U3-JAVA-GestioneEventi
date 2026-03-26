@@ -5,6 +5,9 @@
 
     <persistence-unit name="D1-U3-gestione_eventi">
         <class>giuliacrepaldi.entities.Evento</class>
+        <class>giuliacrepaldi.entities.Location</class>
+        <class>giuliacrepaldi.entities.Partecipazioni</class>
+        <class>giuliacrepaldi.entities.Persona</class>
         <properties>
             <property name="jakarta.persistence.jdbc.url"
                       value="jdbc:postgresql://localhost:5432/D1-U3-gestione_eventi"/>
